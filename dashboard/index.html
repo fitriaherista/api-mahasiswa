@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Dashboard Mahasiswa</h1>
+
+<input id="name" placeholder="Nama">
+<input id="email" placeholder="Email">
+<input id="age" placeholder="Umur">
+<button onclick="add()">Tambah</button>
+
+<div id="data"></div>
+
+<script>
+const API = "http://127.0.0.1:8000/api/students";
+
+function load(){
+ fetch(API)
+ .then(res=>res.json())
+ .then(res=>{
+  let html="";
+  res.data.forEach(d=>{
+   html+=`<p>${d.name} - ${d.email}
+   <button onclick="del(${d.id})">Hapus</button></p>`;
+  });
+  document.getElementById("data").innerHTML=html;
+ });
+}
+
+function add(){
+ fetch(API,{
+  method:"POST",
+  headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({
+   name:name.value,
+   email:email.value,
+   age:age.value
+  })
+ }).then(load);
+}
+
+function del(id){
+ fetch(API+"/"+id,{method:"DELETE"})
+ .then(load);
+}
+
+load();
+</script>
+<script src="script.js"></script>
+</body>
+</html>
